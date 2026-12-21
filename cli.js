@@ -12,17 +12,25 @@ const osc = (url, label) =>
   process.stdout.isTTY ? `\x1b]8;;${url}\x07${label}\x1b]8;;\x07` : `${label} <${url}>`;
 const fmt = p => {
   const s = p.t ?? p;
+  const links = p.links || {}, hlk = new Set(p.hl || []);
+  const toks = Object.keys(links).sort((a, b) => b.length - a.length);
+  const paint = txt => {
+    if (!toks.length) return txt;
+    let out = "", pos = 0;
+    while (true) {
+      let best = null;
+      for (const t of toks) { const idx = txt.indexOf(t, pos); if (idx !== -1 && (!best || idx < best.i)) best = { i: idx, t }; }
+      if (!best) { out += txt.slice(pos); break; }
+      out += hlk.has(best.t) ? osc(links[best.t], `${c.yellow}${c.bold}${best.t}${c.reset}`)
+                             : osc(links[best.t], `${c.bold}${best.t}${c.reset}`);
+      pos = best.i + best.t.length;
+    }
+    return out;
+  };
   const i = s.indexOf(" / ");
-  const A = t => p.url ? osc(p.url, t) : t;
-  let body;
-  if (i < 0) body = A(`${c.bold}${s}${c.reset}`);
-  else {
-    let rest = s.slice(i + 3);
-    if ((p.hl || []).length) for (const x of p.hl) rest = rest.replace(x, A(`${c.yellow}${x}${c.reset}`));
-    else if (p.dim) rest = `${c.gray}${rest}${c.reset}`;
-    body = `${c.bold}${s.slice(0, i)}${c.reset} ${c.gray}/${c.reset} ${rest}`;
-    if (p.url && !(p.hl || []).length) body = A(body);
-  }
+  let body = i < 0 ? `${c.bold}${paint(s)}${c.reset}`
+                   : `${c.bold}${paint(s.slice(0, i))}${c.reset} ${c.gray}/${c.reset} ${paint(s.slice(i + 3))}`;
+  if (p.url) body = osc(p.url, body);
   return body;
 };
 const prompt = cmd => `${c.green}$${c.reset} ${c.gray}${cmd}${c.reset}`;

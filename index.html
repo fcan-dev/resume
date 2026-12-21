@@ -117,19 +117,31 @@ a.copy{cursor:pointer}
 <script src="phone.js"></script>
 <script>
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const pline = (p, tag = "", hl = []) => {
+const pline = (p, tag = "") => {
   const s = p.t ?? p;
+  const A = (url, t) => `<a href="${url}" target=_blank rel=noopener>${t}</a>`;
+  const links = p.links || {}, hlk = new Set(p.hl || []);
+  const toks = Object.keys(links).sort((a, b) => b.length - a.length);
+  const paint = txt => {
+    if (!toks.length) return esc(txt);
+    let out = "", pos = 0;
+    while (true) {
+      let best = null;
+      for (const t of toks) {
+        const idx = txt.indexOf(t, pos);
+        if (idx !== -1 && (!best || idx < best.i)) best = { i: idx, t };
+      }
+      if (!best) { out += esc(txt.slice(pos)); break; }
+      const t = esc(best.t);
+      out += esc(txt.slice(pos, best.i)) + (hlk.has(best.t) ? `<span class=hi>${A(links[best.t], t)}</span>` : A(links[best.t], t));
+      pos = best.i + best.t.length;
+    }
+    return out;
+  };
   const i = s.indexOf(" / ");
-  const A = t => p.url ? `<a href="${p.url}" target=_blank rel=noopener>${t}</a>` : t;
-  let body;
-  if (i < 0) body = A(`<b>${esc(s)}</b>`);
-  else {
-    let rest = esc(s.slice(i + 3));
-    if (hl.length) for (const x of hl) rest = rest.replace(esc(x), `<span class=hi>${A(esc(x))}</span>`);
-    else if (p.dim) rest = `<span class=period>${rest}</span>`;
-    body = `<b>${esc(s.slice(0, i))}</b> <span class=dim>/</span> ${rest}`;
-    if (p.url && !hl.length) body = A(body);
-  }
+  let body = i < 0 ? `<b>${esc(s)}</b>`
+                   : `<b>${paint(s.slice(0, i))}</b> <span class=dim>/</span> ${paint(s.slice(i + 3))}`;
+  if (p.url) body = A(p.url, body);
   return `<p class=entry-head>${tag}${body}</p>`;
 };
 const term = document.getElementById("term");
@@ -162,7 +174,7 @@ sec.experience = CV.experience.map(j => `
     <ul class=bul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
   </div>`).join("");
 sec.projects = [
-  ...CV.projects.active.map(p => pline(p, `<span class="st on">●</span>`, p.hl || [])),
+  ...CV.projects.active.map(p => pline(p, `<span class="st on">●</span>`)),
   ...CV.projects.done.map(p => pline(p, `<span class="st ok">✓</span>`)),
 ].join("");
 sec.skills = `<dl class=kv>${Object.entries(CV.skills)

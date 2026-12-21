@@ -28,7 +28,7 @@ const r = await page.evaluate(() => {
     real_links:   ["huggingface.co/fatih-can","x.com/fcan_traces","github.com/fcan-dev"].every(s =>
                     [...document.querySelectorAll("#term a")].some(a => a.href.includes(s))),
     icon_links:   document.querySelectorAll("#term .ilink svg").length >= 4,
-    project_links: ["npmjs.com/package/find-flight", "huggingface.co/fatih-can/Kumru-2B-Abliterated", "huggingface.co/spaces/fatih-can/vibebench-tr", "huggingface.co/datasets/fatih-can/nutuk", "openbmb.cn", "cohere.com/labs"].every(s =>
+    project_links: ["npmjs.com/package/find-flight", "huggingface.co/fatih-can/Kumru-2B-Abliterated", "huggingface.co/spaces/fatih-can/vibebench-tr", "huggingface.co/datasets/fatih-can/nutuk", "openbmb.cn/en", "cohere.com/labs", "openbmb/collections"].every(s =>
                       [...document.querySelectorAll("#term .entry-head a")].some(a => a.href.includes(s))),
     tagline_gone: !t.includes("When a model drops"),
     projects_ok:  ["VibeBench TR","Kumru","Adaptive Harness Project","2,000+ total downloads","OpenBMB"].every(s => t.includes(s)) && (t.match(/●/g) || []).length === 4 && (t.match(/✓/g) || []).length === 3,

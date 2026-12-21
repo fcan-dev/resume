@@ -28,8 +28,10 @@ const CV = {
 
   projects: {
     active: [
-      { t: "MiniCPM Tech Ambassador / OpenBMB - On-device models", url: "https://openbmb.cn/en/", hl: ["OpenBMB"] },
-      { t: "Adaptive Harness Project / Cohere Labs Open Science Community", url: "https://cohere.com/labs", hl: ["Cohere Labs"] },
+      { t: "MiniCPM Tech Ambassador / OpenBMB - On-device models",
+        links: { MiniCPM: "https://huggingface.co/openbmb/collections", OpenBMB: "https://openbmb.cn/en/" },
+        hl: ["OpenBMB"] },
+      { t: "Adaptive Harness Project / Cohere Labs Open Science Community", links: { "Cohere Labs": "https://cohere.com/labs" }, hl: ["Cohere Labs"] },
       { t: "Find-Flight / An agent skill for finding cheapest flights, 2,000+ total downloads", url: "https://www.npmjs.com/package/find-flight" },
       { t: "VibeBench TR / Subjective Comparison for Turkish LLMs", url: "https://huggingface.co/spaces/fatih-can/vibebench-tr" },
     ],
