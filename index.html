@@ -30,10 +30,12 @@ main{max-width:880px;margin:0 auto;border:1px solid var(--line);border-radius:10
 .dots i{width:11px;height:11px;border-radius:50%;display:block}
 .dots i:nth-child(1){background:#ff5f56}.dots i:nth-child(2){background:#ffbd2e}
 .dots i:nth-child(3){background:#27c93f}
-.pdfcmd{font-size:13px;color:var(--muted);white-space:nowrap}
+.pdfcmd{font-size:14px;color:var(--text);white-space:nowrap;
+  background:rgba(88,166,255,.12);border:1px solid rgba(88,166,255,.4);
+  padding:5px 14px;border-radius:8px;transition:background .15s,border-color .15s}
 .pdfcmd .dollar{color:var(--prompt)}
-.pdfcmd .path{color:var(--accent);text-decoration:none}
-.pdfcmd:hover .path{text-decoration:underline}
+.pdfcmd .path{color:var(--accent);font-weight:700;text-decoration:none}
+.pdfcmd:hover{background:rgba(88,166,255,.25);border-color:var(--accent)}
 #term{padding:24px 28px 20px;cursor:text}
 section{margin-bottom:28px}
 .cmd{color:var(--muted);white-space:pre-wrap}
