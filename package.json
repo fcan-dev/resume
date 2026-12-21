@@ -14,7 +14,7 @@
     "pdf": "node scripts/make-pdf.mjs"
   },
   "devDependencies": {
-    "puppeteer": "^23.0.0",
+    "puppeteer": "^23.11.1",
     "puppeteer-core": "^26.3.0"
   }
 }
