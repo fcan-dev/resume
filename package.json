@@ -1,0 +1,20 @@
+{
+  "name": "fatih-cv",
+  "version": "1.0.0",
+  "description": "Fatih Can Akay's CV, in your terminal",
+  "bin": {
+    "fatih-cv": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "cv.js"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "pdf": "node scripts/make-pdf.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^23.0.0",
+    "puppeteer-core": "^26.3.0"
+  }
+}
