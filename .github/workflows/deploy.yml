@@ -18,6 +18,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: inject phone from secret (never in the repo)
+        env:
+          PHONE: ${{ secrets.PHONE }}
+        run: node scripts/make-phone.mjs
       - run: npm run pdf                 # regenerate cv.pdf from index.html
       - uses: actions/upload-pages-artifact@v3
         with:

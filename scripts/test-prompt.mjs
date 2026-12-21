@@ -10,7 +10,7 @@ await page.goto("file://" + process.cwd() + "/index.html");
 await page.evaluate(() => window.__fastForward());
 await page.waitForFunction("window.__cvDone === true", { timeout: 10000 });
 
-for (const cmd of ["help", "banner", "skills", "banner", "date"]) {
+for (const cmd of ["help", "banner", "skills", "banner", "date", "phone"]) {
   await page.keyboard.type(cmd);
   await page.keyboard.press("Enter");
 }
@@ -24,6 +24,7 @@ const r = await page.evaluate(() => {
     navbar_gone:  !document.querySelector("#chips"),
     top_pdf_text: (document.querySelector(".titlebar")?.innerText || "").replace(/\s+/g, " ").trim(),
     footer_gone:  !document.querySelector("footer"),
+    phone_ok:      [...document.querySelectorAll("#term a")].some(a => a.href.startsWith("tel:")),
     real_links:   ["huggingface.co/fatih-can","x.com/fcan_traces","github.com/fcan-dev"].every(s =>
                     [...document.querySelectorAll("#term a")].some(a => a.href.includes(s))),
     icon_links:   document.querySelectorAll("#term .ilink svg").length >= 4,
@@ -43,7 +44,7 @@ const r = await page.evaluate(() => {
 });
 console.log(JSON.stringify(r, null, 1));
 const ok = r.banner_count === 2 && r.help_count === 1 && r.notfound === 0
-  && r.navbar_gone && r.footer_gone && r.real_links && r.icon_links && r.project_links && r.email_copies && r.hf_colorlogo && r.co_link && r.word_hl && r.token_links && r.no_ems && r.tagline_gone && r.projects_ok
+  && r.navbar_gone && r.footer_gone && r.real_links && r.icon_links && r.project_links && r.email_copies && r.phone_ok && r.hf_colorlogo && r.co_link && r.word_hl && r.token_links && r.no_ems && r.tagline_gone && r.projects_ok
   && r.top_pdf_text.includes("cat cv.pdf - open the PDF");
 console.log(ok ? "PASS" : "FAIL");
 await browser.close();
