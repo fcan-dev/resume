@@ -58,6 +58,7 @@ ul.bul li::before{content:"• ";color:var(--dim)}
 .ilink svg{width:22px;height:22px;display:block}
 .copied{color:var(--prompt);font-size:12px;align-self:center}
 .plabel{display:none}
+.ilink.ponly{display:none}
 a.copy{cursor:pointer}
 .colorlogo{filter:grayscale(1);transition:filter .15s}
 .ilink:hover .colorlogo{filter:none}
@@ -95,6 +96,7 @@ a.copy{cursor:pointer}
   .ilink{color:#06c}
   .ilink svg{display:none}
   .plabel{display:inline;text-decoration:none;font-size:9.5pt}
+  .ilink.ponly{display:inline-block}
   .st{width:14px}
   .cursor,#hint{display:none}
 }
@@ -150,7 +152,7 @@ const contactLabel = k => k === "phone" ? CV.phone : (CV.linkLabels[k] ?? k);
 sec.contact = `<p class=icons>${contactEntries.map(([k, h]) =>
   k === "email"
     ? `<a class="ilink copy" role=button tabindex=0 data-copy="${esc(contactLabel(k))}" data-label="${esc(contactLabel(k))}" title="${esc(contactLabel(k))} - click to copy">${ICONS[k] ?? ICONS._}<span class=plabel>${esc(contactLabel(k))}</span></a>`
-    : `<a class=ilink href="${h}" target=_blank rel=noopener data-label="${esc(contactLabel(k))}" title="${esc(contactLabel(k))}">${ICONS[k] ?? ICONS._}<span class=plabel>${esc(contactLabel(k))}</span></a>`
+    : `<a class="ilink${k === "phone" ? " ponly" : ""}" href="${h}" target=_blank rel=noopener data-label="${esc(contactLabel(k))}" title="${esc(contactLabel(k))}">${ICONS[k] ?? ICONS._}<span class=plabel>${esc(contactLabel(k))}</span></a>`
 ).join("")}</p>`;
 sec.experience = CV.experience.map(j => `
   <div class=job>
